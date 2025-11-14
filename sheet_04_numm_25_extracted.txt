@@ -1,0 +1,108 @@
+
+==================================================
+第 1 页
+==================================================
+The Chinese University of Hong Kong, Shenzhen
+SDS·School of Data Science
+Andre Milzarek·Fall Semester 2025-26
+DDA3005 — Numerical Methods
+Exercise Sheet 4
+Problem 1 (Power Iteration with Shift): (approx. 20pts)
+Let the matrix A∈R4×4and the initial point x0∈R4be given via
+A=
+1 0 5 0
+0 3 0 0
+5 0 1 0
+0 0 0 8
+, ˜x0=
+1
+2
+3
+4
+,x0=˜x0
+∥˜x0∥. (1)
+In this problem, we want to apply the (normalized) power iteration with shift σ∈RtoA:
+˜xk= (A−σI)xk,xk=˜xk/∥˜xk∥, σk= (xk)⊤Axk, k = 1,2,...
+Let(λi,vi),i= 1,..., 4, further denote the corresponding eigenpairs of A. It can be shown that
+(x0)⊤vi̸= 0for alli= 1,..., 4.
+The plot below depicts the mappings σ∝⇕⊣√∫⊔≀→|λi−σ|,i= 1,2,3,4for the different eigenvalues of A
+and choices of σ.
+-5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 901234567891011121314
+|λ1−σ|
+|λ2−σ|
+|λ3−σ|
+|λ4−σ|
+a) State the eigenvalues λ1,...,λ 4ofA.
+b)Discuss which eigenpairs (λi,vi)ofAcan be recovered by the (normalized) power iteration
+using suitable choices of the shift σ. Can all eigenpairs of Abe recovered? Provide detailed
+explanations!
+c)Derive the optimal choice of the shift σfor which the power iteration (1)converges with the
+fastest possible (optimal) convergence rate.
+Page 1 of 3
+==================================================
+第 2 页
+==================================================
+Problem 2 (Power Methods): (approx. 30pts)
+In this exercise, we want to calculate eigen-pairs of a 5×5matrix using power methods:
+A=
+−53 138−78 37−40
+−84 124−3 32−50
+−84 108 13 32 −50
+−78 156−36 60−80
+−105 120 45 35 −64
+.
+a)Implement the power method and compute the largest eigenvalue and the corresponding
+eigenvector of A, e.g., using the initial point x0=e1= [1,0,0,0,0]⊤.
+Choose a proper stopping criterion for the power method and state how many iterations
+your algorithm requires to recover the largest eigenvalue (using modest or high accuracy).
+Explain the choice of your termination criterion.
+b)Implement the inverse iteration (with shift σ) to calculate the remaining eigen-pairs of
+the matrix A(again using x0=e1as initial point). Possible choices for the shift σare
+σ∈{− 25,0,10,25,50}.
+c)ImplementtheRayleighQuotientiterationusingthefiveinitialpoints x0∈{e1,e2,e3,e4,e5}
+and state the respective obtained eigen-pairs. Compare the performance of the Rayleigh
+Quotient iteration and the power iterations tested in part a) and b).
+Problem 3 (Computing Roots of Polynomials): (approx. 50pts)
+For given degree n∈Nand coefficients ai∈R,i= 0,...,n−1, let us consider the univariate
+polynomial
+p(x) :=xn+an−1xn−1+···+a2x2+a1x+a0.
+In this exercise, we want to develop an algorithm that allows computing all roots of the polynomial
+pusing eigenvalues and QR iterations.
+a) The so-called companion matrix associated with the polynomial pis given by
+Cp:=
+0 0··· 0−a0
+1 0··· 0−a1
+0 1··· 0−a2
+...............
+0 0··· 1−an−1
+.
+Show that det(Cp−λI) = (−1)np(λ)for allλ.
+b)Implement the QR algorithm (with shift) discussed in the lecture to calculate the eigenvalues
+of the companion matrix Cp.
+In order to improve the performance of your algorithm, you can utilize the following deflation
+strategy: let Xk∈Rn×nbe the current iterate of the QR iteration. We can terminate the
+iteration, if∥Xk(n,1:n-1 )∥≤tol, i.e., if the norm of the first n−1entries of the last row of
+Xkis small. This ensures that the last row of Cphas been reduced to upper triangular form
+andXk(n,n) =Xk
+nnshould be a good eigenvalue approximation. We can then continue the
+QR algorithm with the smaller (deflated) matrix B=Xk(1:n-1,1:n-1 )∈R(n−1)×(n−1)
+(orC(n−1)×(n−1))as new initial point. This process continues until we have recovered all
+eigenvalues of Cp. Suitable choices for tolare10−12or10−13. You can also use a shifted
+Page 2 of 3
+==================================================
+第 3 页
+==================================================
+QR iteration to further enhance performance (e.g., the Rayleigh quotient or Wilkinson shift
+can be a good strategy).
+Test your implementation and find all roots of the polynomials:
+–p(x) =x4−124x3+ 3241x2−27954x+ 57960.
+–q(x) =x11−143x10+ 7777x9−209979x8+ 3097683x7−26005857x6+ 125857523 x5−
+348096241x4+ 530883896 x3−408057060x2+ 122522400 x.
+Report all found roots of pandq(you can order the roots from smallest to largest).
+c)What happens if the coefficient a3in the polynomial pis changed to a3=+124? Can you
+explain your observations?
+Hint:Use a Wilkinson shift or plot the adjusted polynomial p.
+Acknowledgements: This question is motivated by a conversation and discussion with Xiuyuan
+Wang.
+Sheet 4 is due on Nov, 23rd . Submit your solutions before Nov, 23rd ,11:00 pm (night) .
+Page 3 of 3
